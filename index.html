@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta name="description" content="A little surprise for Solyana, made with love.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="For Solyana, with love">
+  <meta property="og:description" content="A little page for the best girlfriend, made with love.">
+  <meta property="og:image" content="IMG_1105.JPG">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>For Solyana, with love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f6f1e7;
+      --ink: #263b32;
+      --muted: #64736a;
+      --rose: #d75854;
+      --rose-dark: #a73d3a;
+      --leaf: #51785a;
+      --line: #d9d4c8;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+
+    .hero {
+      min-height: min(850px, 100svh);
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 0;
+      padding: clamp(32px, 7vw, 104px);
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(246, 241, 231, .48) 0%, rgba(246, 241, 231, .24) 39%, rgba(246, 241, 231, .08) 100%),
+        url("IMG_1105.JPG") 68% 48% / cover;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 610px; color: #17231d; animation: arrive .8s both; }
+    .hero .eyebrow { color: #632d30; }
+    .eyebrow, .section-kicker {
+      margin: 0 0 20px;
+      color: var(--rose-dark);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    h1, h2, .letter-title { font-family: var(--serif); font-weight: 500; }
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(54px, 8vw, 108px);
+      line-height: .98;
+    }
+    h1 em { color: var(--rose); font-weight: 500; }
+    .hero h1 em { color: #963b3d; }
+    .hero-note { max-width: 360px; margin: 28px 0 0; color: #27352e; font-size: 15px; line-height: 1.8; }
+    .scroll-cue {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 40px;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .scroll-cue span { color: var(--rose); font-size: 18px; animation: nudge 1.5s ease-in-out infinite; }
+
+    .gallery {
+      padding: 104px clamp(24px, 8vw, 120px) 118px;
+      border-top: 1px solid rgba(38, 59, 50, .09);
+      background: #e8e8d9;
+    }
+    .gallery-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; max-width: 1180px; margin: 0 auto 34px; }
+    .gallery h2 { margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.08; }
+    .jasmine-frame { width: min(100%, 980px); height: clamp(360px, 58vw, 600px); margin: 0 auto; overflow: hidden; background: #e8e8d9; }
+    .jasmine-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+    .traits-section {
+      min-height: min(820px, 90svh);
+      display: grid;
+      align-items: center;
+      padding: 88px clamp(24px, 8vw, 120px) 104px;
+      background: #e8e8d9;
+    }
+    .traits-inner { width: min(100%, 1100px); margin: 0 auto; }
+    .traits-heading { margin-bottom: 30px; }
+    .traits-heading .section-kicker { margin-bottom: 12px; }
+    .traits-heading h2 { margin: 0; font-size: clamp(34px, 5vw, 58px); line-height: 1.08; }
+    .traits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
+    .trait-item {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      align-items: center;
+      gap: 22px;
+      min-height: 158px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(38, 59, 50, .16);
+    }
+    .trait-photo {
+      position: relative;
+      display: grid;
+      width: 100%;
+      aspect-ratio: .8;
+      place-items: stretch;
+      margin: 0;
+      padding: 7px 7px 25px;
+      border: 1px solid rgba(38, 59, 50, .08);
+      background: #fff;
+      box-shadow: 0 6px 13px rgba(38, 42, 34, .16);
+      transform: rotate(-2deg);
+    }
+    .trait-item:nth-child(even) .trait-photo { transform: rotate(2deg); }
+    .trait-photo span {
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      background: linear-gradient(145deg, #eadde0, #e1d8d2);
+    }
+    .trait-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #eadde0;
+    }
+    .trait-item h3 { margin: 0; font-family: var(--serif); font-size: clamp(25px, 3vw, 34px); font-weight: 500; }
+    .trait-copy { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .memory-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 34px 44px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .memory-cell { display: grid; place-items: center; }
+    .memory-photo {
+      position: relative;
+      width: min(100%, 270px);
+      aspect-ratio: .8;
+      justify-self: center;
+      opacity: 1;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      transform: rotate(var(--end-tilt));
+    }
+    .memory-photo::after {
+      position: absolute;
+      inset: 7px 7px 25px;
+      background:
+        linear-gradient(40deg, transparent 49%, rgba(35, 25, 30, .28) 50%, transparent 51%),
+        linear-gradient(-38deg, transparent 49%, rgba(35, 25, 30, .2) 50%, transparent 51%);
+      content: "";
+      opacity: 0;
+      pointer-events: none;
+    }
+    .memory-photo.is-folded {
+      opacity: 0;
+      clip-path: polygon(46% 46%, 54% 47%, 53% 54%, 47% 53%);
+      filter: blur(3px);
+      transform: perspective(900px) rotateX(78deg) rotateY(48deg) rotateZ(var(--fold-tilt)) scale(.22);
+    }
+    .memory-photo.is-folded::after { opacity: .8; }
+    .memory-photo.is-unfolding {
+      animation: memory-unfold 1.05s cubic-bezier(.16, .78, .28, 1) var(--unfold-delay) both;
+    }
+    .memory-photo.is-unfolding::after {
+      animation: memory-crease-fade .7s ease-out var(--unfold-delay) both;
+    }
+
+    .note-section {
+      min-height: 690px;
+      display: grid;
+      place-items: center;
+      padding: 70px 24px 90px;
+      overflow: hidden;
+      background: #e8e8d9;
+    }
+    .note-inner { width: min(100%, 600px); text-align: center; }
+    .note-inner .section-kicker { margin-bottom: 12px; }
+    .note-inner h2 { margin: 0 0 24px; font-size: clamp(34px, 5vw, 52px); }
+    .envelope-stage { position: relative; min-height: 320px; display: grid; place-items: center; perspective: 1000px; }
+    .envelope {
+      position: absolute;
+      z-index: 1;
+      bottom: 15px;
+      width: min(100%, 420px);
+      height: 215px;
+      background: #df8375;
+      box-shadow: 0 24px 50px rgba(63, 54, 43, .14);
+      clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+      transform-origin: 50% 0;
+      transition: opacity .65s ease .35s, transform .8s ease;
+    }
+    .envelope::before, .envelope::after { position: absolute; bottom: 0; width: 52%; height: 100%; content: ""; background: #e99584; }
+    .envelope::before { left: 0; clip-path: polygon(0 0, 100% 55%, 0 100%); }
+    .envelope::after { right: 0; clip-path: polygon(100% 0, 0 55%, 100% 100%); background: #d9766a; }
+    .envelope-flap {
+      position: absolute;
+      z-index: 2;
+      top: 84px;
+      width: min(100%, 420px);
+      height: 170px;
+      background: #eea08f;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .65s ease;
+    }
+    .letter {
+      position: absolute;
+      z-index: 0;
+      top: 18px;
+      width: min(88%, 360px);
+      min-height: 300px;
+      padding: 26px clamp(18px, 4vw, 36px) 24px;
+      background: #fffdf6;
+      box-shadow: 0 10px 35px rgba(63, 54, 43, .12);
+      opacity: 0;
+      transform: translateY(90px) scale(.94);
+      transition: opacity .65s ease .55s, transform .8s cubic-bezier(.2, .75, .25, 1) .45s;
+    }
+    .letter-date { margin: 0 0 15px; color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .letter-title { margin: 0 0 12px; font-size: 30px; }
+    .letter-copy { margin: 0 auto 14px; max-width: 300px; color: #58665c; font-family: var(--serif); font-size: 15px; line-height: 1.6; }
+    .quiz-intro { margin: 0 auto 16px; max-width: 290px; color: #58665c; font-family: var(--serif); font-size: 15px; line-height: 1.5; }
+    .quiz-progress { margin: 0 0 6px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .quiz-prompt { display: block; margin: 0 0 12px; color: var(--rose-dark); font-family: var(--serif); font-size: 21px; }
+    .quiz-select { width: min(100%, 260px); min-height: 40px; padding: 8px 10px; border: 1px solid #c9c4b8; border-radius: 2px; background: #fff; color: var(--ink); font: 13px var(--sans); }
+    .quiz-feedback { min-height: 20px; margin: 7px 0 0; color: var(--rose-dark); font-size: 12px; }
+    .quiz-feedback.is-correct { color: #426d49; font-weight: 700; }
+    .quiz-feedback.is-wrong { color: var(--rose-dark); font-weight: 700; }
+    .quiz-form[hidden], .final-question[hidden], .letter-copy[hidden] { display: none; }
+    .question { margin: 8px 0 14px; color: var(--rose-dark); font-family: var(--serif); font-size: 24px; font-style: italic; }
+    .answer-actions { position: relative; display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 44px; }
+    .answer {
+      min-width: 86px;
+      padding: 10px 16px;
+      border: 1px solid var(--rose);
+      border-radius: 2px;
+      background: var(--rose);
+      color: white;
+      font: 600 13px var(--sans);
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .answer:hover { background: var(--rose-dark); border-color: var(--rose-dark); }
+    .answer:focus-visible, .scroll-cue:focus-visible { outline: 3px solid #387a68; outline-offset: 4px; }
+    .answer-message { min-height: 22px; margin: 13px 0 0; color: var(--rose-dark); font-family: var(--serif); font-size: 16px; }
+    .note-section.is-open .envelope { opacity: 0; transform: translateY(100px); pointer-events: none; }
+    .note-section.is-open .envelope-flap { transform: rotateX(180deg); }
+    .note-section.is-open .letter { z-index: 3; opacity: 1; transform: translateY(-8px) scale(1); }
+    .note-section.is-closed .envelope { opacity: 1; transform: translateY(0); }
+    .note-section.is-closed .envelope-flap { transform: rotateX(0); }
+    .note-section.is-closed .letter { opacity: 0; transform: translateY(72px) scale(.94); pointer-events: none; }
+    .letter.is-complete { width: min(82%, 340px); min-height: 190px; padding: 22px 18px; }
+    .letter.is-complete .letter-date,
+    .letter.is-complete .question,
+    .letter.is-complete .answer-actions,
+    .letter.is-complete .answer-message { display: none; }
+    .letter.is-complete .letter-title { margin-bottom: 8px; font-size: 26px; }
+    .letter.is-complete .letter-copy { margin: 0 auto; font-size: 16px; }
+    .final-message { min-height: 28px; margin: 0; color: var(--rose-dark); font-family: var(--serif); font-size: 20px; opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .45s ease; }
+    .note-section.is-closed .final-message { opacity: 1; transform: translateY(0); }
+
+    footer { padding: 25px; color: var(--muted); text-align: center; font-size: 11px; letter-spacing: .06em; }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes nudge { 50% { transform: translateY(5px); } }
+    @keyframes memory-unfold {
+      0% { opacity: 0; clip-path: polygon(46% 46%, 54% 47%, 53% 54%, 47% 53%); filter: blur(3px); transform: perspective(900px) rotateX(78deg) rotateY(48deg) rotateZ(var(--fold-tilt)) scale(.22); }
+      58% { opacity: 1; clip-path: polygon(8% 2%, 98% 20%, 92% 100%, 2% 74%); filter: blur(.3px); transform: perspective(900px) rotateX(-14deg) rotateY(10deg) rotateZ(var(--fold-tilt)) scale(1.05); }
+      100% { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); filter: blur(0); transform: rotate(var(--end-tilt)) scale(1); }
+    }
+    @keyframes memory-crease-fade { 0%, 35% { opacity: .8; } 100% { opacity: 0; } }
+    @media (max-width: 1150px) {
+      .traits-grid { grid-template-columns: 1fr; }
+      .trait-item { grid-template-columns: 220px minmax(0, 1fr); }
+      .memories-section .trait-item:last-child { grid-column: auto; width: 100%; margin: 0; }
+    }
+    @media (max-width: 760px) {
+      .hero { min-height: 820px; grid-template-columns: 1fr; align-content: center; gap: 0; padding: 60px 28px 28px; background: linear-gradient(180deg, rgba(246,241,231,.8) 0%, rgba(246,241,231,.48) 45%, rgba(246,241,231,.12) 100%), url("IMG_1105.JPG") 68% center / cover; }
+      .hero-copy { align-self: end; }
+      h1 { font-size: clamp(54px, 15vw, 82px); }
+      .hero-note { margin-top: 18px; }
+      .scroll-cue { margin-top: 22px; }
+      .gallery { padding-top: 72px; padding-bottom: 76px; }
+      .gallery-heading { align-items: start; flex-direction: column; }
+      .traits-section { min-height: auto; padding: 72px 24px 80px; }
+      .traits-grid { grid-template-columns: 1fr; }
+      .trait-item { grid-template-columns: 180px minmax(0, 1fr); gap: 18px; min-height: 225px; }
+      .memory-gallery { grid-template-columns: 1fr; gap: 28px; }
+      .memory-photo { width: min(100%, 300px); }
+      .note-section { min-height: 620px; padding: 56px 18px 72px; }
+      .note-inner h2 { margin-bottom: 18px; }
+      .envelope-stage { min-height: 290px; }
+      .envelope { height: 190px; }
+      .envelope-flap { top: 68px; height: 145px; }
+      .letter { min-height: 270px; top: 12px; }
+      .note-section.is-open .letter { transform: translateY(-3px) scale(1); }
+      .final-message { font-size: 18px; }
+    }
+    @media (max-width: 380px) {
+      .trait-item { grid-template-columns: 160px minmax(0, 1fr); }
+      .memory-photo { width: min(100%, 270px); }
+      .answer-actions { gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">For Solyana, with all my love</p>
+        <h1 id="page-title">This is<br>for <em>you.</em></h1>
+        <p class="hero-note">For being the best girlfriend and making every day brighter. You are the most beautiful and kindest girl, and I feel so lucky to have you. ❤️</p>
+        <a class="scroll-cue" href="#our-moments">A few lovely things <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="gallery" id="our-moments" aria-labelledby="gallery-title">
+      <div class="gallery-heading">
+        <div>
+          <h2 id="gallery-title">These are for you,<br>my love.</h2>
+        </div>
+      </div>
+      <div class="jasmine-frame">
+        <iframe id="jasmine-art" title="Animated point-line jasmine with purple blossoms"></iframe>
+      </div>
+    </section>
+
+    <section class="traits-section" aria-labelledby="traits-title">
+      <div class="traits-inner">
+        <header class="traits-heading">
+          <p class="section-kicker">A few of my favorite things</p>
+          <h2 id="traits-title">Reasons I adore you</h2>
+        </header>
+        <div class="traits-grid">
+          <article class="trait-item">
+            <div class="trait-photo"><img src="IMG_5419.JPG" alt="Solyana smiling in a playful costume"></div>
+            <div>
+              <h3>Funny</h3>
+              <p class="trait-copy">Your jokes always make me laugh, and I love how comfortable you feel being your goofy, wonderful self around me.</p>
+            </div>
+          </article>
+          <article class="trait-item">
+            <div class="trait-photo"><img src="IMG_5031.JPG" alt="Solyana taking a mirror selfie"></div>
+            <div>
+              <h3>Beautiful</h3>
+              <p class="trait-copy">Your natural beauty shines through your eyes, your hair, your smile, and so much more. Your sense of style is unmatched, and you always know what to wear.</p>
+            </div>
+          </article>
+          <article class="trait-item">
+            <div class="trait-photo"><img src="IMG_1036.jpg" alt="Solyana posing in her glasses"></div>
+            <div>
+              <h3>Smart</h3>
+              <p class="trait-copy">You're smart and never brag about it. You've helped me when I needed you and always seem to make the right decisions. I admire how responsible you are with yourself and the people you love.</p>
+            </div>
+          </article>
+          <article class="trait-item">
+            <div class="trait-photo"><img src="IMG_0547.JPG" alt="Solyana enjoying dinner"></div>
+            <div>
+              <h3>Kind</h3>
+              <p class="trait-copy">You're so considerate. I never feel like I have to be someone I'm not around you. You treat me and others with respect and empathy.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="traits-section memories-section" aria-labelledby="memories-title">
+      <div class="traits-inner">
+        <header class="traits-heading">
+          <p class="section-kicker">A few moments I'll always keep</p>
+          <h2 id="memories-title">Nine Months Together</h2>
+        </header>
+        <div class="memory-gallery" aria-label="Photos from our first nine months together">
+          <div class="memory-cell">
+            <figure class="trait-photo memory-photo" style="--fold-tilt: -42deg; --end-tilt: -2deg; --unfold-delay: 0s">
+              <img src="IMG_1021.jpg" alt="A playful moment together" loading="lazy">
+            </figure>
+          </div>
+          <div class="memory-cell">
+            <figure class="trait-photo memory-photo" style="--fold-tilt: 50deg; --end-tilt: 2deg; --unfold-delay: .08s">
+              <img src="IMG_1096.jpg" alt="Getting ready together in the mirror" loading="lazy">
+            </figure>
+          </div>
+          <div class="memory-cell">
+            <figure class="trait-photo memory-photo" style="--fold-tilt: 34deg; --end-tilt: -1deg; --unfold-delay: .16s">
+              <img src="IMG_1102.JPG" alt="A close-up moment together" loading="lazy">
+            </figure>
+          </div>
+          <div class="memory-cell">
+            <figure class="trait-photo memory-photo" style="--fold-tilt: -56deg; --end-tilt: 2deg; --unfold-delay: .24s">
+              <img src="IMG_1108%202.jpg" alt="Sharing a kiss" loading="lazy">
+            </figure>
+          </div>
+          <div class="memory-cell">
+            <figure class="trait-photo memory-photo" style="--fold-tilt: 44deg; --end-tilt: -2deg; --unfold-delay: .32s">
+              <img src="IMG_1112.jpg" alt="A mirror photo together" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-section" id="little-note" aria-labelledby="note-heading">
+      <div class="note-inner">
+        <p class="section-kicker">One last thing</p>
+        <h2 id="note-heading">I wrote you a little note.</h2>
+        <div class="envelope-stage">
+          <div class="envelope" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"></div>
+          <article class="letter" aria-label="A little love note">
+            <p class="letter-date">For Solyana, my favorite person</p>
+            <h3 class="letter-title">Hi, love.</h3>
+            <form class="quiz-form">
+              <p class="quiz-intro">To see the real question, answer these first.</p>
+              <p class="quiz-progress" aria-live="polite"></p>
+              <label class="quiz-prompt" for="quiz-answer"></label>
+              <select class="quiz-select" id="quiz-answer"></select>
+              <p class="quiz-feedback" aria-live="polite"></p>
+              <button class="answer quiz-next" type="submit">Check answer</button>
+            </form>
+            <div class="final-question" hidden>
+              <p class="question">Do you love me?</p>
+              <div class="answer-actions">
+                <button class="answer yes" type="button">Yes, always</button>
+                <button class="answer no" type="button">No</button>
+              </div>
+              <p class="answer-message" aria-live="polite"></p>
+            </div>
+            <p class="letter-copy" hidden></p>
+          </article>
+        </div>
+        <p class="final-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Made with love, just for you.</footer>
+
+  <script>
+    const jasmineFrame = document.querySelector("#jasmine-art");
+    const jasmineSourceUrl = "https://raw.githubusercontent.com/Kenzamn/jasmine/main/index.html";
+    const purplePalette = `const C = {
+  white: [0.82, 0.67, 0.97], throat: [0.97, 0.88, 0.45], blush: [0.58, 0.26, 0.82],
+  budD: [0.31, 0.06, 0.48], budL: [0.74, 0.48, 0.93], sepal: [0.45, 0.62, 0.28],
+  leafD: [0.07, 0.24, 0.09], leafL: [0.26, 0.5, 0.2], stem: [0.2, 0.38, 0.12],
+};`;
+    const jasmineColorReplacements = [
+      ["[1, 0.96, 0.94]", "[0.84, 0.72, 0.98]"],
+      ["[0.95, 0.58, 0.72]", "[0.58, 0.26, 0.82]"],
+      ["[0.98, 0.95, 0.9]", "[0.84, 0.72, 0.98]"],
+      ["[1, 1, 1]", "[0.72, 0.52, 0.92]"],
+    ];
+    const jasmineBackgroundReplacements = [
+      ["background:#000;overflow:hidden", "background:#e8e8d9;overflow:hidden"],
+      ["gl.clearColor(0, 0, 0, 1)", "gl.clearColor(0.91, 0.91, 0.851, 1)"],
+    ];
+
+    fetch(jasmineSourceUrl)
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load the jasmine artwork.");
+        return response.text();
+      })
+      .then((source) => {
+        const palettePattern = /const C = \{[\s\S]*?\n\};/;
+        if (!palettePattern.test(source)) throw new Error("Jasmine palette not found.");
+        source = source.replace(palettePattern, purplePalette);
+        for (const [originalColor, purpleColor] of jasmineColorReplacements) {
+          source = source.replace(originalColor, purpleColor);
+        }
+        for (const [oldBackground, paperBackground] of jasmineBackgroundReplacements) {
+          source = source.replace(oldBackground, paperBackground);
+        }
+        source = source.replace("<title>Jasmine Point-Lines</title>", "<title>Purple Jasmine Point-Lines</title>");
+        jasmineFrame.srcdoc = source;
+      })
+      .catch(() => {
+        jasmineFrame.title = "Jasmine animation could not load. Check your internet connection.";
+      });
+
+    const memoryPhotos = document.querySelectorAll(".memory-photo");
+    const memoryObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          const photo = entry.target.querySelector(".memory-photo");
+          photo.classList.remove("is-folded");
+          photo.classList.add("is-unfolding");
+          memoryObserver.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.25 });
+    for (const photo of memoryPhotos) {
+      photo.classList.add("is-folded");
+      memoryObserver.observe(photo.parentElement);
+    }
+
+    const noteSection = document.querySelector(".note-section");
+    const letter = document.querySelector(".letter");
+    const yesButton = document.querySelector(".answer.yes");
+    const noButton = document.querySelector(".answer.no");
+    const answerMessage = document.querySelector(".answer-message");
+    const finalMessage = document.querySelector(".final-message");
+    const answerActions = document.querySelector(".answer-actions");
+    const letterTitle = document.querySelector(".letter-title");
+    const letterCopy = document.querySelector(".letter-copy");
+    const quizForm = document.querySelector(".quiz-form");
+    const quizProgress = document.querySelector(".quiz-progress");
+    const quizPrompt = document.querySelector(".quiz-prompt");
+    const quizAnswer = document.querySelector(".quiz-select");
+    const quizFeedback = document.querySelector(".quiz-feedback");
+    const quizNextButton = document.querySelector(".quiz-next");
+    const finalQuestion = document.querySelector(".final-question");
+    const quizSteps = [
+      { prompt: "What's your favorite color?", answer: "green", options: ["Green", "Blue", "Pink", "Purple"] },
+      { prompt: "What's your favorite ice cream?", answer: "chocolate fudge", options: ["Chocolate Fudge", "Vanilla", "Strawberry", "Mint Chocolate Chip"] },
+      { prompt: "When did you become my girlfriend?", answer: "october 16", options: ["October 16", "October 6", "September 16", "November 16"] },
+    ];
+    let quizStepIndex = 0;
+    let quizStepAnswered = false;
+    let quizAdvanceTimeout = null;
+
+    function showQuizStep() {
+      const step = quizSteps[quizStepIndex];
+      quizStepAnswered = false;
+      quizProgress.textContent = `Question ${quizStepIndex + 1} of ${quizSteps.length}`;
+      quizPrompt.textContent = step.prompt;
+      quizAnswer.disabled = false;
+      quizNextButton.disabled = false;
+      quizNextButton.textContent = "Check answer";
+      quizAnswer.replaceChildren();
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Choose an answer";
+      placeholder.disabled = true;
+      placeholder.selected = true;
+      quizAnswer.append(placeholder);
+      const shuffledOptions = [...step.options];
+      for (let index = shuffledOptions.length - 1; index > 0; index -= 1) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [shuffledOptions[index], shuffledOptions[randomIndex]] = [shuffledOptions[randomIndex], shuffledOptions[index]];
+      }
+      if (shuffledOptions[0].toLowerCase() === step.answer) {
+        const swapIndex = 1 + Math.floor(Math.random() * (shuffledOptions.length - 1));
+        [shuffledOptions[0], shuffledOptions[swapIndex]] = [shuffledOptions[swapIndex], shuffledOptions[0]];
+      }
+      for (const answer of shuffledOptions) {
+        const option = document.createElement("option");
+        option.value = answer;
+        option.textContent = answer;
+        quizAnswer.append(option);
+      }
+      quizFeedback.textContent = "";
+      quizFeedback.classList.remove("is-correct", "is-wrong");
+    }
+    showQuizStep();
+
+    function advanceQuizStep() {
+      if (!quizStepAnswered) return;
+      window.clearTimeout(quizAdvanceTimeout);
+      quizAdvanceTimeout = null;
+      quizStepIndex += 1;
+      if (quizStepIndex === quizSteps.length) {
+        quizForm.hidden = true;
+        finalQuestion.hidden = false;
+        return;
+      }
+      showQuizStep();
+    }
+
+    quizForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (quizStepAnswered) {
+        advanceQuizStep();
+        return;
+      }
+
+      const selectedAnswer = (quizAnswer.value || "").trim().toLowerCase();
+      if (!selectedAnswer || selectedAnswer !== quizSteps[quizStepIndex].answer) {
+        quizFeedback.textContent = "Wrong 😢 Try again, love.";
+        quizFeedback.classList.remove("is-correct");
+        quizFeedback.classList.add("is-wrong");
+        return;
+      }
+
+      quizStepAnswered = true;
+      quizAnswer.disabled = true;
+      quizFeedback.textContent = "Yes! 🎉";
+      quizFeedback.classList.remove("is-wrong");
+      quizFeedback.classList.add("is-correct");
+      quizNextButton.textContent = quizStepIndex === quizSteps.length - 1 ? "Show me" : "Next";
+      quizAdvanceTimeout = window.setTimeout(advanceQuizStep, 900);
+    });
+
+    const letterObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        noteSection.classList.add("is-open");
+        letterObserver.disconnect();
+      }
+    }, { threshold: 0.25 });
+    letterObserver.observe(noteSection);
+
+    yesButton.addEventListener("click", () => {
+      const letterText = "I appreciate you more than words can say. These past nine months together have made me the happiest I've ever been. I love you, Maray. Always and forever. ❤️";
+      letter.classList.add("is-complete");
+      letterTitle.textContent = "My love,";
+      letterCopy.textContent = letterText;
+      letterCopy.hidden = false;
+      finalMessage.textContent = "I love you always, Maray. ❤️";
+      finalQuestion.hidden = true;
+      noButton.disabled = true;
+      yesButton.disabled = true;
+      if (noButton.parentElement === document.body) {
+        answerActions.append(noButton);
+        noButton.removeAttribute("style");
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!noteSection.classList.contains("is-open") || !letter.classList.contains("is-complete")) return;
+      if (letter.contains(event.target)) return;
+        noteSection.classList.remove("is-open");
+        noteSection.classList.add("is-closed");
+    });
+
+    function dodgeNoButton(event) {
+      const bounds = noteSection.getBoundingClientRect();
+      const buttonBounds = noButton.getBoundingClientRect();
+      const margin = 14;
+      const minLeft = Math.max(margin, bounds.left + margin);
+      const maxLeft = Math.min(window.innerWidth - buttonBounds.width - margin, bounds.right - buttonBounds.width - margin);
+      const minTop = Math.max(margin, bounds.top + margin);
+      const maxTop = Math.min(window.innerHeight - buttonBounds.height - margin, bounds.bottom - buttonBounds.height - margin);
+      if (maxLeft <= minLeft || maxTop <= minTop) return;
+
+      if (noButton.parentElement !== document.body) document.body.append(noButton);
+      noButton.style.position = "fixed";
+      noButton.style.zIndex = "10";
+      noButton.style.margin = "0";
+      noButton.style.transition = "left 120ms ease-out, top 120ms ease-out";
+      noButton.style.left = `${buttonBounds.left}px`;
+      noButton.style.top = `${buttonBounds.top}px`;
+
+      const yesBounds = yesButton.getBoundingClientRect();
+      const pointerX = event?.clientX ?? buttonBounds.left + buttonBounds.width / 2;
+      const pointerY = event?.clientY ?? buttonBounds.top + buttonBounds.height / 2;
+      const moveX = pointerX < buttonBounds.left + buttonBounds.width / 2 ? 1 : -1;
+      const moveY = pointerY < buttonBounds.top + buttonBounds.height / 2 ? 1 : -1;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+      const nearbyLeft = clamp(buttonBounds.left + moveX * 20 + (Math.random() - .5) * 6, Math.max(minLeft, buttonBounds.left - 24), Math.min(maxLeft, buttonBounds.left + 24));
+      const nearbyTop = clamp(buttonBounds.top + moveY * 11 + (Math.random() - .5) * 4, Math.max(minTop, buttonBounds.top - 15), Math.min(maxTop, buttonBounds.top + 15));
+      const overlapsYes = nearbyLeft < yesBounds.right + margin && nearbyLeft + buttonBounds.width > yesBounds.left - margin && nearbyTop < yesBounds.bottom + margin && nearbyTop + buttonBounds.height > yesBounds.top - margin;
+      const destinationLeft = overlapsYes ? clamp(buttonBounds.left - moveX * 18, Math.max(minLeft, buttonBounds.left - 24), Math.min(maxLeft, buttonBounds.left + 24)) : nearbyLeft;
+      const destinationTop = overlapsYes ? clamp(buttonBounds.top - moveY * 10, Math.max(minTop, buttonBounds.top - 15), Math.min(maxTop, buttonBounds.top + 15)) : nearbyTop;
+      noButton.style.left = `${destinationLeft}px`;
+      noButton.style.top = `${destinationTop}px`;
+    }
+
+    noButton.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") dodgeNoButton(event);
+    });
+    noButton.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") {
+        event.preventDefault();
+        dodgeNoButton(event);
+      }
+    });
+    noButton.addEventListener("click", (event) => {
+      answerMessage.textContent = "Hmm, try catching that answer again!";
+      dodgeNoButton(event);
+    });
+  </script>
+</body>
+</html>
